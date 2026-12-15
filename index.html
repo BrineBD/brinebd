@@ -756,6 +756,33 @@ nav{background:rgba(248,247,244,.94)}
   .order-modal-overlay{align-items:flex-end;padding:0}
   .order-modal-box{max-width:100%;max-height:94vh;max-height:94dvh;border-radius:20px 20px 0 0;padding:22px 16px 0;margin:0;animation:sheetUp .28s ease}
 }
+
+/* ===== REDESIGN: announcement, rails, trust, FAQ, a11y ===== */
+.ann-bar{margin-top:60px;background:#171717;color:#F3E8C9;display:flex;gap:22px;justify-content:center;flex-wrap:wrap;padding:9px 14px;font-size:12.5px;font-weight:500;letter-spacing:.2px}
+.hero{padding-top:0!important}
+.rail-sec{max-width:1200px;margin:0 auto;padding:30px 0 4px}
+.rail-head{display:flex;align-items:baseline;justify-content:space-between;padding:0 20px 12px}
+.rail-head h2{font-family:'Playfair Display',serif;font-size:24px}.rail-head h2 em{font-style:normal;color:var(--accent)}
+.rail-head a{font-size:13px;font-weight:600;color:var(--accent2);text-decoration:none}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 20px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.rail-card{flex:0 0 44%;max-width:210px;scroll-snap-align:start;background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .2s}
+.rail-card:active{transform:scale(.97)}
+.rail-card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.rc-info{padding:10px 11px 12px}.rc-info b{display:block;font-size:13.5px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rc-info span{display:block;margin-top:4px;font-size:16px;font-weight:800}.rc-info s{font-size:12px;font-weight:400;color:#8a8a8a;margin-left:4px}
+.trust-strip{max-width:1200px;margin:22px auto 0;padding:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.trust-strip>div{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px}
+.trust-strip b{font-size:22px}.trust-strip span{font-size:13px;font-weight:700;line-height:1.3}.trust-strip small{display:block;font-weight:400;color:var(--mid);font-size:11.5px}
+.faq-sec{max-width:760px;margin:40px auto 10px;padding:0 20px}
+.faq-sec h2{font-family:'Playfair Display',serif;font-size:26px;margin-bottom:14px}.faq-sec h2 em{font-style:normal;color:var(--accent)}
+.faq-sec details{background:#fff;border:1px solid var(--border);border-radius:12px;padding:0 16px;margin-bottom:8px}
+.faq-sec summary{padding:15px 0;font-weight:600;font-size:14.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq-sec summary::-webkit-details-marker{display:none}.faq-sec summary::after{content:'+';font-size:20px;color:var(--accent2)}
+.faq-sec details[open] summary::after{content:'−'}.faq-sec details p{padding:0 0 15px;font-size:14px;color:#555}.faq-sec a{color:var(--accent2);font-weight:600}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+@media(min-width:900px){.rail{padding:2px 32px 12px}.rail-head{padding:0 32px 12px}.rail-card{flex:0 0 200px}.trust-strip{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <script type="application/ld+json">
 {
@@ -836,6 +863,7 @@ nav{background:rgba(248,247,244,.94)}
 </aside>
 
 <!-- HERO -->
+<div class="ann-bar" role="note"><span>🚚 সারা বাংলাদেশে ডেলিভারি</span><span>💵 Cash on Delivery</span><span>📞 ২৪ ঘণ্টায় কনফার্মেশন কল</span></div>
 <section class="hero" id="home">
   <div class="hero-inner">
     <div class="hero-copy">
@@ -859,6 +887,15 @@ nav{background:rgba(248,247,244,.94)}
 <section class="cat-showcase" id="catShowcase">
   <div class="cs-head"><div class="section-eyebrow">Shop by Category</div><h2 class="cs-title">কী খুঁজছেন?</h2></div>
   <div class="cs-row" id="csRow"></div>
+</section>
+
+<section class="rail-sec" id="newSec" style="display:none"><div class="rail-head"><h2>New <em>Arrivals</em></h2><a href="#shop" onclick="filterCat('all',null);return false;">সব দেখুন →</a></div><div class="rail" id="newRail"></div></section>
+<section class="rail-sec" id="bestSec" style="display:none"><div class="rail-head"><h2>Best <em>Sellers</em></h2><a href="#shop" onclick="filterCat('all',null);return false;">সব দেখুন →</a></div><div class="rail" id="bestRail"></div></section>
+<section class="trust-strip" aria-label="Why BRINE BD">
+  <div><b>💵</b><span>Cash on Delivery<small>পণ্য দেখে টাকা দিন</small></span></div>
+  <div><b>🚚</b><span>সারা দেশে ডেলিভারি<small>৳৭০ থেকে শুরু</small></span></div>
+  <div><b>📞</b><span>অর্ডার কনফার্মেশন<small>২৪ ঘণ্টায় কল</small></span></div>
+  <div><b>📦</b><span>অর্ডার ট্র্যাকিং<small>মোবাইল নম্বর দিয়ে</small></span></div>
 </section>
 
 <!-- MARQUEE -->
@@ -919,6 +956,14 @@ nav{background:rgba(248,247,244,.94)}
 </div>
 
 <!-- FOOTER -->
+<section class="faq-sec" id="faq"><h2>সচরাচর <em>জিজ্ঞাসা</em></h2>
+  <details><summary>Cash on Delivery আছে?</summary><p>হ্যাঁ, সারা বাংলাদেশে। পণ্য হাতে পেয়ে, দেখে নিয়ে টাকা দিন।</p></details>
+  <details><summary>ডেলিভারি চার্জ কত?</summary><p>ঢাকা সিটি ৳৭০, ঢাকা সাব-সিটি ৳১০০, সারা বাংলাদেশ ৳১২০।</p></details>
+  <details><summary>কত দিনে পণ্য পাবো?</summary><p>কনফার্মেশন কলের পর ঢাকায় ১–২ কার্যদিবস, ঢাকার বাইরে ২–৪ কার্যদিবস।</p></details>
+  <details><summary>অর্ডার কনফার্ম হয় কীভাবে?</summary><p>অর্ডারের পর ২৪ ঘণ্টার মধ্যে আমাদের টিম আপনাকে কল করে তথ্য নিশ্চিত করবে। তাই সচল নম্বর দিন।</p></details>
+  <details><summary>অর্ডার কোথায় আছে দেখবো কীভাবে?</summary><p>মেনু থেকে <b>Track Order</b>-এ মোবাইল নম্বর দিয়ে অর্ডারের অবস্থা দেখুন।</p></details>
+  <details><summary>সাইজ ও রিটার্ন সম্পর্কে জানতে চাই</summary><p><a href="#" onclick="openInfoModal('size');return false;">Size Guide</a> ও <a href="#" onclick="openInfoModal('return');return false;">Return Policy</a> দেখুন, অথবা WhatsApp করুন: 01876-650291।</p></details>
+</section>
 <footer id="contact">
   <div class="footer-inner">
     <div class="footer-top">
@@ -1536,6 +1581,7 @@ function renderProducts(f){
   curFilter=f;
   renderCatUI();
   renderHeroFeature();
+  renderRails();
   setTimeout(handleDeepLink,0);
   const g=document.getElementById('productsGrid');
   let list=f==='all'?products:products.filter(p=>p.category===f);
@@ -1648,6 +1694,23 @@ function handleDeepLink(){
   if(p){openPpage(p.id);return;}
   const c=matchCategoryKey(u.searchParams.get('cat')||u.searchParams.get('category'));
   if(c)filterCat(c,null);
+}
+let _railKey='';
+function renderRails(){
+  if(!Array.isArray(products)||!products.length)return;
+  const stock=products.filter(x=>x.image_url&&getTotalStock(x)>0);
+  const fresh=stock.slice().sort((a,b)=>Number(b.id)-Number(a.id)).slice(0,8);
+  const best=stock.filter(x=>(orderCounts[x.id]||0)>0).sort((a,b)=>(orderCounts[b.id]||0)-(orderCounts[a.id]||0)).slice(0,8);
+  const key=fresh.map(x=>x.id).join()+'|'+best.map(x=>x.id+':'+(orderCounts[x.id]||0)).join();
+  if(key===_railKey)return;_railKey=key;
+  const card=x=>`<div class="rail-card" onclick="openPpage(${x.id})" role="button" tabindex="0"><img loading="lazy" decoding="async" src="${x.image_url}" alt="${String(x.name).replace(/"/g,'&quot;')}"><div class="rc-info"><b>${x.name}</b><span>\u09f3${Number(x.price).toLocaleString()}${x.old_price&&Number(x.old_price)>Number(x.price)?` <s>\u09f3${Number(x.old_price).toLocaleString()}</s>`:''}</span></div></div>`;
+  const fill=(sec,rail,list,min)=>{const s=document.getElementById(sec),r=document.getElementById(rail);if(!s||!r)return;s.style.display=list.length>=min?'block':'none';r.innerHTML=list.map(card).join('');};
+  fill('newSec','newRail',fresh,3);fill('bestSec','bestRail',best,3);
+  try{
+    const ld={'@context':'https://schema.org','@type':'ItemList',itemListElement:products.filter(x=>x.image_url).slice(0,30).map((x,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'Product',name:x.name,image:x.image_url,url:'https://brinebd.xyz/?product_id='+x.id,brand:{'@type':'Brand',name:'Brine BD'},offers:{'@type':'Offer',price:Number(x.price),priceCurrency:'BDT',availability:getTotalStock(x)>0?'https://schema.org/InStock':'https://schema.org/OutOfStock'}}}))};
+    let el=document.getElementById('ld-products');if(!el){el=document.createElement('script');el.type='application/ld+json';el.id='ld-products';document.head.appendChild(el);}
+    el.textContent=JSON.stringify(ld).replace(/</g,'\\u003c');
+  }catch(e){}
 }
 function flashAdded(btn){
   const b=document.getElementById('cartBadge');if(b){b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');}
