@@ -783,6 +783,68 @@ nav{background:rgba(248,247,244,.94)}
 :focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
 @media(min-width:900px){.rail{padding:2px 32px 12px}.rail-head{padding:0 32px 12px}.rail-card{flex:0 0 200px}.trust-strip{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== PHASE 2: premium polish (frontend only) ===== */
+:root{--ink:#171717;--cream:#F8F7F4;--gold:#C6A96B;--gold-d:#8F7236;--radius:14px}
+body{letter-spacing:.005em}
+.section-title,.cs-title,.rail-head h2,.faq-sec h2{font-family:'Playfair Display',serif;letter-spacing:-.2px}
+.rail-head h2 em,.section-title em{font-style:italic;color:var(--gold-d)}
+.section-eyebrow{letter-spacing:.22em}
+/* product cards */
+.prod-card{border-radius:var(--radius);border:1px solid var(--border);box-shadow:0 1px 3px rgba(23,23,23,.04)}
+.prod-card .prod-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+@media(hover:hover){.prod-card:hover{box-shadow:0 14px 32px rgba(23,23,23,.10);transform:translateY(-3px)}.prod-card:hover .prod-img img{transform:scale(1.04)}}
+.prod-card .prod-category{letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);font-weight:600}
+.prod-card .prod-name{letter-spacing:0}
+.prod-card .prod-price-now{font-weight:700;color:var(--ink)}
+.prod-card .prod-size{border-radius:6px}
+.prod-card .prod-order{border-radius:10px;letter-spacing:.01em}
+/* brand story / how it works */
+.brand-sec{max-width:1200px;margin:56px auto 0;padding:0 16px}
+.brand-card{background:var(--ink);color:#F3E8C9;border-radius:20px;padding:34px 22px;display:grid;gap:26px;position:relative;overflow:hidden}
+.brand-card::after{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(198,169,107,.28),transparent 70%)}
+.brand-eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.brand-card h2{font-family:'Playfair Display',serif;font-size:clamp(26px,6vw,38px);line-height:1.15;color:#fff;margin:8px 0 12px}
+.brand-card h2 em{color:var(--gold);font-style:italic}
+.brand-card p{font-size:14px;line-height:1.75;color:#d9d2bf;max-width:520px}
+.brand-steps{display:grid;gap:12px;position:relative;z-index:1}
+.brand-step{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(198,169,107,.25);border-radius:14px;padding:14px}
+.brand-step i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--ink);font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center}
+.brand-step b{display:block;color:#fff;font-size:14px;margin-bottom:2px}
+.brand-step span{font-size:12.5px;color:#cfc7b0;line-height:1.55}
+.brand-cta{display:inline-flex;margin-top:18px;background:linear-gradient(135deg,#D8BF88,#C6A96B);color:var(--ink);padding:13px 26px;border-radius:999px;font-weight:700;text-decoration:none;font-size:14px;min-height:44px;align-items:center}
+@media(min-width:900px){.brand-sec{padding:0 32px;margin-top:80px}.brand-card{grid-template-columns:1.1fr 1fr;padding:56px;gap:48px;align-items:center}}
+/* footer */
+footer{background:var(--ink);color:#d9d2bf;border-top:3px solid var(--gold);padding:56px 24px 28px}
+.footer-top{grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:40px}
+footer .footer-brand-name{color:#fff;font-size:26px}
+footer .footer-brand p{color:#b9b19a;max-width:300px}
+footer .footer-col h5{color:var(--gold);letter-spacing:.2em}
+footer .footer-col a{color:#d9d2bf;padding:2px 0;min-height:24px}
+footer .footer-col a:hover{color:var(--gold)}
+.footer-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.footer-chips span{font-size:11.5px;border:1px solid rgba(198,169,107,.4);color:#F3E8C9;border-radius:999px;padding:5px 11px}
+footer .footer-bottom{border-top:1px solid rgba(255,255,255,.12)}
+footer .footer-bottom p{color:#9f977f}
+@media(max-width:900px){.footer-top{grid-template-columns:1fr 1fr;gap:30px}.footer-brand{grid-column:1/-1}}
+/* mobile bottom navigation */
+.bnav{display:none}
+@media(max-width:900px){
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+  .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;background:rgba(255,255,255,.97);backdrop-filter:blur(14px);border-top:1px solid var(--border);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));justify-content:space-around;box-shadow:0 -6px 20px rgba(23,23,23,.06)}
+  .bnav button{flex:1;min-height:52px;background:none;border:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:'Inter',sans-serif;font-size:10.5px;font-weight:600;color:#7a766b;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
+  .bnav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .bnav button.on{color:var(--ink)}
+  .bnav button.on::before{content:'';position:absolute;top:-7px;width:26px;height:3px;border-radius:0 0 4px 4px;background:var(--gold)}
+  .bnav .bn-badge{position:absolute;top:4px;left:calc(50% + 6px);min-width:17px;height:17px;border-radius:9px;background:var(--gold);color:var(--ink);font-size:10px;font-weight:700;display:none;align-items:center;justify-content:center;padding:0 4px}
+  .bnav .bn-badge.show{display:flex}
+  .wa-btn{bottom:calc(82px + env(safe-area-inset-bottom,0px));right:14px;width:48px;height:48px}
+  .toast{bottom:calc(140px + env(safe-area-inset-bottom,0px));right:14px;left:14px;text-align:center}
+  body.kb-open .bnav{display:none}
+  body.kb-open{padding-bottom:0}
+  .products-grid{gap:12px}
+  .brand-sec{margin-top:44px}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -898,6 +960,23 @@ nav{background:rgba(248,247,244,.94)}
   <div><b>📦</b><span>অর্ডার ট্র্যাকিং<small>মোবাইল নম্বর দিয়ে</small></span></div>
 </section>
 
+<!-- BRAND STORY / HOW IT WORKS -->
+<section class="brand-sec" id="brand" aria-label="About Brine BD">
+  <div class="brand-card">
+    <div style="position:relative;z-index:1">
+      <div class="brand-eyebrow">Why Brine BD</div>
+      <h2>Sportswear you can <em>trust</em>, delivered to your door.</h2>
+      <p>Nike, Adidas, T90 shorts, football jerseys ও premium sportswear — সারা বাংলাদেশে Cash on Delivery। পণ্য হাতে পেয়ে, দেখে নিয়ে টাকা দিন।</p>
+      <a class="brand-cta" href="#shop">Shop the collection →</a>
+    </div>
+    <div class="brand-steps">
+      <div class="brand-step"><i>1</i><div><b>অর্ডার করুন</b><span>পছন্দের পণ্য ও সাইজ বেছে মাত্র এক ধাপে অর্ডার।</span></div></div>
+      <div class="brand-step"><i>2</i><div><b>কনফার্মেশন কল</b><span>২৪ ঘণ্টার মধ্যে আমাদের টিম কল করে তথ্য নিশ্চিত করবে।</span></div></div>
+      <div class="brand-step"><i>3</i><div><b>ডেলিভারি ও Cash on Delivery</b><span>ঢাকা সিটি ৳৭০, সাব-সিটি ৳১০০, সারা দেশে ৳১২০। মোবাইল নম্বর দিয়ে অর্ডার ট্র্যাক করুন।</span></div></div>
+    </div>
+  </div>
+</section>
+
 <!-- MARQUEE -->
 <div class="marquee-wrap">
   <div class="marquee-track">
@@ -969,10 +1048,13 @@ nav{background:rgba(248,247,244,.94)}
     <div class="footer-top">
       <div class="footer-brand">
         <div class="footer-brand-name" id="footerBrand" style="cursor:default;user-select:none;">Brine <span>BD</span></div>
-        <p>Premium football jerseys & clothing brand based in Bangladesh. Authentic styles delivered to your door with Cash on Delivery.</p>
+        <p>Premium sportswear, shorts ও football jerseys — authentic style, সারা বাংলাদেশে Cash on Delivery।</p>
+        <div class="footer-chips"><span>💵 Cash on Delivery</span><span>🚚 সারা বাংলাদেশ</span><span>📞 ২৪ ঘণ্টায় কনফার্মেশন</span></div>
       </div>
       <div class="footer-col">
         <h5>Shop</h5>
+        <a href="#shop" onclick="filterCat('Pants',null)">Shorts</a>
+        <a href="#shop" onclick="filterCat('Trousers',null)">Trousers</a>
         <a href="#shop" onclick="filterCat('Jersey',null)">Football Jersey</a>
         <a href="#shop" onclick="filterCat('T-Shirt',null)">T-Shirt</a>
         <a href="#shop" onclick="filterCat('Polo',null)">Polo Shirt</a>
@@ -980,23 +1062,25 @@ nav{background:rgba(248,247,244,.94)}
         <a href="#shop" onclick="filterCat('Jacket',null)">Jacket</a>
       </div>
       <div class="footer-col">
-        <h5>Info</h5>
+        <h5>Help</h5>
         <a href="#" onclick="openInfoModal('about');return false;">About Us</a>
         <a href="#" onclick="openInfoModal('shipping');return false;">Shipping Policy</a>
         <a href="#" onclick="openInfoModal('return');return false;">Return Policy</a>
         <a href="#" onclick="openInfoModal('size');return false;">Size Guide</a>
         <a href="#" onclick="openTrackOrder();return false;">📦 Track My Order</a>
+        <a href="#faq">FAQ</a>
       </div>
       <div class="footer-col">
         <h5>Contact</h5>
-        <a href="https://wa.me/8801876650291" target="_blank">📱 01876-650291</a>
+        <a href="https://wa.me/8801876650291" target="_blank" rel="noopener">📱 WhatsApp: 01876-650291</a>
         <a href="mailto:brinebd75@gmail.com">📧 brinebd75@gmail.com</a>
-        <a href="#">📍 Bangladesh</a>
+        <a href="https://www.facebook.com/BrineBD" target="_blank" rel="noopener">📘 Facebook: BrineBD</a>
+        <a href="#" onclick="return false;" style="cursor:default">📍 Dhaka, Bangladesh</a>
       </div>
     </div>
     <div class="footer-bottom">
       <p>© 2026 Brine BD. All rights reserved.</p>
-      <p>Cash on Delivery · Authentic Products · Fast Shipping</p>
+      <p>Cash on Delivery · Authentic Products · Nationwide Delivery</p>
     </div>
   </div>
 </footer>
@@ -1015,6 +1099,14 @@ nav{background:rgba(248,247,244,.94)}
 </a>
 
 <div class="toast" id="toast"></div>
+<div class="bnav" id="bnav" role="navigation" aria-label="Quick navigation">
+  <button type="button" data-bn="home" class="on" onclick="bnGo('home')"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Home</button>
+  <button type="button" data-bn="shop" onclick="bnGo('shop')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Shop</button>
+  <button type="button" data-bn="search" onclick="bnGo('search')"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Search</button>
+  <button type="button" data-bn="cart" onclick="bnGo('cart')"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 01-8 0"/></svg>Cart<span class="bn-badge" id="bnBadge">0</span></button>
+  <button type="button" data-bn="track" onclick="bnGo('track')"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Orders</button>
+</div>
+
 <div class="loader" id="loader"><div class="spin"></div></div>
 
 <!-- CART -->
@@ -3924,6 +4016,37 @@ function closeInfoModal() {
 document.getElementById('infoModal').addEventListener('click', function(e) {
   if (e.target === this) closeInfoModal();
 });
+</script>
+<script>
+/* Phase 2: bottom-nav helpers. Uses only existing site functions; no data calls. */
+function bnGo(k){
+  try{
+    if(k==='home'){window.scrollTo({top:0,behavior:'smooth'});}
+    else if(k==='shop'){var s=document.getElementById('shop');if(s)s.scrollIntoView({behavior:'smooth',block:'start'});}
+    else if(k==='search'){toggleNavSearch();}
+    else if(k==='cart'){toggleCart();}
+    else if(k==='track'){openTrackOrder();}
+  }catch(e){console.error('bnav error',e);}
+}
+(function(){
+  try{
+    var bar=document.getElementById('bnav');if(!bar)return;
+    var badge=document.getElementById('bnBadge'),src=document.getElementById('cartBadge');
+    function syncBadge(){var n=parseInt(src&&src.textContent,10)||0;badge.textContent=n>99?'99+':n;badge.classList.toggle('show',n>0);}
+    if(src){syncBadge();new MutationObserver(syncBadge).observe(src,{childList:true,characterData:true,subtree:true});}
+    function setOn(k){bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-bn')===k);});}
+    if('IntersectionObserver' in window){
+      var shop=document.getElementById('shop'),home=document.getElementById('home'),cur='home';
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){
+        if(e.target===shop&&e.isIntersecting){cur='shop';setOn('shop');}
+        else if(e.target===home&&e.isIntersecting){cur='home';setOn('home');}
+      });},{rootMargin:'-35% 0px -45% 0px'});
+      if(shop)io.observe(shop);if(home)io.observe(home);
+    }
+    document.addEventListener('focusin',function(e){if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))document.body.classList.add('kb-open');});
+    document.addEventListener('focusout',function(){setTimeout(function(){var a=document.activeElement;if(!a||!/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))document.body.classList.remove('kb-open');},120);});
+  }catch(e){console.error('bnav init error',e);}
+})();
 </script>
 </body>
 </html>
